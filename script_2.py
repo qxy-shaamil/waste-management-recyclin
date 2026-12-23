@@ -294,7 +294,8 @@ def analytics_lines(records, recycling):
         'top 3 areas: ' + ', '.join(f'{a} ({q:.2f} kg)' for a, q in totals[:3]),
         f'total waste collected: {total(collected):.2f} kg',
         'most common type: ' + ', '.join(w for w, c in counts if c == most),
-        f'average per area: {total(records) / len(totals):.2f} kg',
+        'average per record in each area: ' + ', '.join(
+            f'{a} ({q / len(in_area(records, a)):.2f} kg)' for a, q in totals),
         f'recyclable: {dry:.2f} kg, non-recyclable: {total(records) - dry:.2f} kg',
         f'areas below {low_rate}% recycling: ' + (', '.join(low) or 'none'),
     ]
